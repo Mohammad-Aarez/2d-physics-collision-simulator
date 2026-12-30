@@ -22,7 +22,7 @@ You need Python 3 installed. From the project folder, start a local web server:
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000> in your browser. Leave the terminal running while using the page; press `Ctrl+C` to stop the server. If `python` is not on PATH, try `py -m http.server 8000`.
+Then open <http://localhost:8000> in your browser. Leave the terminal running while using the page; press `Ctrl+C` to stop the server.
 
 ## Run the tests
 
