@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07121d" />
+  <meta name="description" content="Explore gravity, mass, and collisions in a hands-on 2D physics sandbox." />
+  <title>Motion Lab — 2D Physics Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Motion Lab home"><span class="brand-mark"><i></i><i></i><i></i></span>motion<span class="brand-light">lab</span></a>
+      <div class="topbar-right"><span class="build-label"><b class="live-dot"></b> INTERACTIVE PHYSICS SANDBOX</span><span class="version-tag">v1.0</span></div>
+    </header>
+    <main id="top">
+      <section class="intro">
+        <div class="eyebrow"><span></span> COMPUTATIONAL PHYSICS / 01</div>
+        <h1>Make motion<br /><em>make sense.</em></h1>
+        <p>A small sandbox for big physics ideas. Set gravity, change mass, and watch collisions unfold in real time.</p>
+      </section>
+      <section class="lab-layout" aria-label="Physics simulator">
+        <div class="simulation-card">
+          <div class="simulation-toolbar">
+            <div class="simulation-title"><span class="toolbar-icon">◈</span><div><h2>Collision chamber</h2><small>2D / CLOSED SYSTEM</small></div></div>
+            <div class="toolbar-actions"><button class="button button-quiet" id="reset-button" type="button"><span>↺</span> Reset</button><button class="button button-primary" id="play-button" type="button" aria-pressed="true"><span id="play-icon">Ⅱ</span><span id="play-label">Pause</span></button></div>
+          </div>
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="simulation-canvas" aria-label="Physics simulation. Drag balls or click an empty area to add one."></canvas>
+            <div class="canvas-corner canvas-corner-top"><b class="live-dot"></b><span id="run-state">SIMULATION RUNNING</span></div>
+            <div class="canvas-corner canvas-corner-bottom">DRAG OBJECTS · CLICK TO ADD</div>
+            <div class="canvas-hint" id="canvas-hint">✦ Click anywhere to add a ball</div>
+          </div>
+          <div class="readout-grid" aria-live="polite">
+            <div class="readout"><span>OBJECTS</span><strong id="object-count">00</strong></div>
+            <div class="readout"><span>COLLISIONS / FRAME</span><strong id="collision-count">00</strong></div>
+            <div class="readout"><span>KINETIC ENERGY</span><strong><span id="energy-value">0.00</span><small> J</small></strong></div>
+          </div>
+        </div>
+        <aside class="control-panel" aria-label="Simulation controls">
+          <div class="panel-heading"><div><div class="eyebrow"><span></span> CONTROL DECK</div><h2>Tune the world.</h2></div><span class="panel-orbit">◎</span></div>
+          <section class="control-section">
+            <div class="control-label-row"><label for="gravity-slider">Gravity</label><output id="gravity-output" for="gravity-slider">420 <small>px/s²</small></output></div>
+            <input id="gravity-slider" class="range-control" type="range" min="0" max="1200" step="10" value="420" /><div class="range-ends"><span>ZERO G</span><span>HIGH G</span></div>
+          </section>
+          <section class="control-section">
+            <div class="control-label-row"><label for="mass-slider">Selected mass</label><output id="mass-output" for="mass-slider">3.0 <small>kg</small></output></div>
+            <input id="mass-slider" class="range-control range-coral" type="range" min="1" max="10" step="0.5" value="3" /><div class="range-ends"><span>LIGHT</span><span>HEAVY</span></div>
+            <p class="control-note" id="mass-note">Choose a ball to change its mass. This is the default for new balls.</p>
+          </section>
+          <section class="control-section collision-section">
+            <div class="control-label-row"><span>Collision response</span><span class="unit-chip" id="restitution-value">e = 0.85</span></div>
+            <div class="mode-selector" role="group" aria-label="Collision mode"><button type="button" class="mode-button" data-mode="elastic" aria-pressed="false"><b class="mode-dot mode-dot-elastic"></b>Elastic</button><button type="button" class="mode-button" data-mode="inelastic" aria-pressed="false"><b class="mode-dot mode-dot-inelastic"></b>Inelastic</button></div>
+            <div class="control-label-row restitution-row"><label for="restitution-slider">Restitution</label><output id="restitution-output" for="restitution-slider">0.85</output></div>
+            <input id="restitution-slider" class="range-control range-violet" type="range" min="0" max="1" step="0.01" value="0.85" /><div class="range-ends"><span>ABSORB</span><span>BOUNCE</span></div>
+          </section>
+          <div class="panel-divider"></div>
+          <div class="panel-footer"><span>✳</span><p><strong>Quick tip</strong><br />Drag a ball to give it a push. Click empty space to add another.</p></div>
+          <button class="button button-add" id="add-button" type="button"><span>＋</span> Add a ball <kbd>A</kbd></button>
+        </aside>
+      </section>
+      <section class="concept-strip" aria-label="Physics concepts">
+        <div class="concept-intro"><span>01 — 03</span><b>THE RULES IN PLAY</b></div>
+        <article><small>01</small><div><h3>Gravity</h3><p>Constant acceleration pulls every object down.</p></div></article>
+        <article><small>02</small><div><h3>Momentum</h3><p>Impacts exchange motion according to mass.</p></div></article>
+        <article><small>03</small><div><h3>Restitution</h3><p>Elasticity controls how much energy bounces back.</p></div></article>
+      </section>
+    </main>
+    <footer class="footer"><span>BUILT FOR CURIOSITY</span><span>MOVE SOMETHING. SEE WHAT HAPPENS. <b>✳</b></span></footer>
+  </div>
+</body>
+</html>
